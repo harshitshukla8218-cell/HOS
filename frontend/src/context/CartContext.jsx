@@ -27,15 +27,15 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('hos_cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const addToCart = (product, size, color, quantity = 1) => {
+  const addToCart = (product, size, color, quantity = 1, customMeasurements = null) => {
     setCartItems((prevItems) => {
       const existingIndex = prevItems.findIndex(
-        (item) => item.productId === product._id && item.size === size && item.color === color
+        (item) => item.productId === product._id && item.size === size && item.color === color && !customMeasurements
       );
 
       const discountedPrice = Math.round(product.price * (1 - (product.discount || 0) / 100));
 
-      if (existingIndex > -1) {
+      if (existingIndex > -1 && !customMeasurements) {
         const updated = [...prevItems];
         updated[existingIndex].quantity += quantity;
         return updated;
@@ -52,6 +52,7 @@ export const CartProvider = ({ children }) => {
             size,
             color: color || product.colors[0],
             quantity,
+            customMeasurements: customMeasurements || null,
           },
         ];
       }

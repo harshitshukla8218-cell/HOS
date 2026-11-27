@@ -132,6 +132,14 @@ export default function CartDrawer() {
                     <p className="text-[10px] text-luxury-muted mt-1 uppercase tracking-wider">
                       Size: {item.size} / Color: {item.color}
                     </p>
+                    {item.customMeasurements && Object.values(item.customMeasurements).some(Boolean) && (
+                      <p className="text-[9px] text-luxury-champagne tracking-wider mt-0.5 font-medium">
+                        Fit: {Object.entries(item.customMeasurements)
+                          .filter(([_, v]) => v)
+                          .map(([k, v]) => `${k.toUpperCase()}: ${v}`)
+                          .join(' | ')}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex justify-between items-center mt-2">

@@ -4,52 +4,49 @@ import { Link } from 'react-router-dom';
 export default function MegaMenu({ activeTab, onClose }) {
   if (!activeTab) return null;
 
-  const shopItems = [
-    { name: 'Dresses', link: '/shop?category=Dresses' },
-    { name: 'Tops', link: '/shop?category=Tops' },
-    { name: 'Jackets', link: '/shop?category=Jackets' },
+  const categories = [
+    { name: 'All Collections', link: '/shop' },
     { name: 'Co-ords', link: '/shop?category=Co-ords' },
-    { name: 'Trousers', link: '/shop?category=Trousers' },
-    { name: 'Skirts', link: '/shop?category=Skirts' },
-    { name: 'Gowns', link: '/shop?category=Gowns' },
+    { name: 'Dresses', link: '/shop?category=Dresses' },
+    { name: 'Tops & Shirts', link: '/shop?category=Tops' },
+    { name: 'Jackets & Blazers', link: '/shop?category=Jackets' },
+    { name: 'Bottoms & Trousers', link: '/shop?category=Bottoms' },
   ];
 
-  const collectionsItems = [
-    { name: 'Embroidery Collection', link: '/shop?collection=embroidery-collection' },
-    { name: 'Print Collection', link: '/shop?collection=print-collection' },
-    { name: 'New Season', link: '/shop?collection=new-season' },
+  const collections = [
     { name: 'New Arrivals', link: '/shop?collection=new-arrivals' },
-    { name: 'Resort', link: '/shop?collection=resort' },
-    { name: 'Evening', link: '/shop?collection=evening' },
+    { name: 'Signature Co-ords', link: '/shop?category=Co-ords' },
+    { name: 'Embroidered Collection', link: '/shop?collection=embroidery-collection' },
+    { name: 'Print Collection', link: '/shop?collection=print-collection' },
+    { name: 'Resort & Vacation', link: '/shop?occasion=vacation' },
   ];
 
-  const occasionItems = [
+  const occasions = [
+    { name: 'Evening & Soiree', link: '/shop?occasion=evening' },
     { name: 'Wedding Guest', link: '/shop?occasion=wedding-guest' },
-    { name: 'Evening', link: '/shop?occasion=evening' },
-    { name: 'Party', link: '/shop?occasion=party' },
-    { name: 'Vacation', link: '/shop?occasion=vacation' },
-    { name: 'Brunch', link: '/shop?occasion=brunch' },
-    { name: 'Workwear', link: '/shop?occasion=workwear' },
+    { name: 'Brunch & Daytime', link: '/shop?occasion=brunch' },
+    { name: 'Party & Celebration', link: '/shop?occasion=party' },
+    { name: 'Casual Chic', link: '/shop?occasion=workwear' },
   ];
 
   return (
     <div 
-      className="absolute top-full left-0 w-full bg-luxury-ivory border-b border-luxury-charcoal/5 shadow-sm z-40 transition-all duration-300 font-sans py-12 px-8 md:px-24 hidden md:block"
+      className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-luxury-charcoal/10 shadow-lg z-40 transition-all duration-200 font-sans py-6 px-6 md:px-16 hidden md:block"
       onMouseLeave={onClose}
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-4 gap-8">
-        {/* Column 1: Shop */}
+      <div className="max-w-6xl mx-auto grid grid-cols-4 gap-8 items-start">
+        {/* Column 1: Categories */}
         <div>
-          <h4 className="text-xs uppercase tracking-luxury text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-4">
-            Shop Categories
+          <h4 className="text-[11px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-3">
+            Categories
           </h4>
-          <ul className="space-y-2">
-            {shopItems.map((item) => (
+          <ul className="space-y-1.5 text-xs">
+            {categories.map((item) => (
               <li key={item.name}>
                 <Link 
                   to={item.link} 
                   onClick={onClose}
-                  className="text-sm text-luxury-muted hover:text-luxury-charcoal transition-colors duration-200"
+                  className="text-luxury-charcoal/70 hover:text-luxury-champagne hover:translate-x-0.5 inline-block transition-all duration-150 py-0.5"
                 >
                   {item.name}
                 </Link>
@@ -60,16 +57,16 @@ export default function MegaMenu({ activeTab, onClose }) {
 
         {/* Column 2: Collections */}
         <div>
-          <h4 className="text-xs uppercase tracking-luxury text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-4">
+          <h4 className="text-[11px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-3">
             Curated Collections
           </h4>
-          <ul className="space-y-2">
-            {collectionsItems.map((item) => (
+          <ul className="space-y-1.5 text-xs">
+            {collections.map((item) => (
               <li key={item.name}>
                 <Link 
                   to={item.link} 
                   onClick={onClose}
-                  className="text-sm text-luxury-muted hover:text-luxury-charcoal transition-colors duration-200"
+                  className="text-luxury-charcoal/70 hover:text-luxury-champagne hover:translate-x-0.5 inline-block transition-all duration-150 py-0.5"
                 >
                   {item.name}
                 </Link>
@@ -78,18 +75,18 @@ export default function MegaMenu({ activeTab, onClose }) {
           </ul>
         </div>
 
-        {/* Column 3: Occasion Edit */}
+        {/* Column 3: Occasions */}
         <div>
-          <h4 className="text-xs uppercase tracking-luxury text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-4">
+          <h4 className="text-[11px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-3">
             Occasion Edit
           </h4>
-          <ul className="space-y-2">
-            {occasionItems.map((item) => (
+          <ul className="space-y-1.5 text-xs">
+            {occasions.map((item) => (
               <li key={item.name}>
                 <Link 
                   to={item.link} 
                   onClick={onClose}
-                  className="text-sm text-luxury-muted hover:text-luxury-charcoal transition-colors duration-200"
+                  className="text-luxury-charcoal/70 hover:text-luxury-champagne hover:translate-x-0.5 inline-block transition-all duration-150 py-0.5"
                 >
                   {item.name}
                 </Link>
@@ -98,25 +95,27 @@ export default function MegaMenu({ activeTab, onClose }) {
           </ul>
         </div>
 
-        {/* Column 4: Editorial Showcase image */}
-        <div className="flex flex-col justify-between">
-          <div className="relative group overflow-hidden bg-luxury-beige h-40">
+        {/* Column 4: Compact Visual Feature Card */}
+        <div className="flex flex-col justify-center">
+          <Link 
+            to="/shop?collection=new-arrivals" 
+            onClick={onClose}
+            className="group relative block overflow-hidden rounded bg-luxury-beige h-32 border border-luxury-charcoal/5"
+          >
             <img 
-              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600" 
-              alt="Editorial Menu Banner" 
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              src="/images/catalog/hos-prod-01/788B2B4B-BE28-40D4-A072-E6E6E20E0A67.png" 
+              alt="New Season HOS" 
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
-              <span className="text-white text-xs uppercase tracking-widest font-medium border border-white/40 px-3 py-1.5 backdrop-blur-sm">
-                THE HOS JOURNAL
+            <div className="absolute inset-0 bg-black/25 flex flex-col items-center justify-center p-3 text-center">
+              <span className="text-[9px] uppercase tracking-[0.25em] text-white/90 font-medium mb-1">
+                New Season 2026
+              </span>
+              <span className="text-xs uppercase tracking-widest text-white font-semibold border-b border-white pb-0.5">
+                Explore Edit &rarr;
               </span>
             </div>
-          </div>
-          <div className="mt-4">
-            <p className="text-xs italic text-luxury-muted">
-              "Effortless elegance designed for women who define their own style."
-            </p>
-          </div>
+          </Link>
         </div>
       </div>
     </div>

@@ -17,17 +17,9 @@ import ProductCard from '../components/ProductCard.jsx';
 export default function Home() {
   const [allProducts, setAllProducts] = useState([]);
   const [bestsellers, setBestsellers] = useState([]);
-  const [activeTab, setActiveTab] = useState('all'); // 'all', 'embroidered', 'printed'
+  const [activeTab, setActiveTab] = useState('All'); // 'All', 'Co-ords', 'Tops', 'Jackets', 'Dresses'
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  const isEmbroidered = (p) => {
-    return p.collections?.some((c) => c.toLowerCase().includes('embroid'));
-  };
-
-  const isPrint = (p) => {
-    return p.collections?.some((c) => c.toLowerCase().includes('print'));
-  };
 
   useEffect(() => {
     async function fetchProducts() {
@@ -47,13 +39,9 @@ export default function Home() {
 
   const getDisplayedArrivals = () => {
     const arrivals = allProducts.filter(p => p.newArrival);
-    if (activeTab === 'embroidered') {
-      return arrivals.filter(isEmbroidered).slice(0, 4);
-    }
-    if (activeTab === 'printed') {
-      return arrivals.filter(p => !isEmbroidered(p) && isPrint(p)).slice(0, 4);
-    }
-    return arrivals.slice(0, 4);
+    if (activeTab === 'All') return arrivals.slice(0, 4);
+    const filtered = arrivals.filter(p => (p.category || '').toLowerCase() === activeTab.toLowerCase());
+    return filtered.length > 0 ? filtered.slice(0, 4) : arrivals.slice(0, 4);
   };
 
   const displayedArrivals = getDisplayedArrivals();
@@ -76,7 +64,7 @@ export default function Home() {
       <CategoryGrid />
 
       {/* 3. New Arrivals (Just In) */}
-      <section className="py-20 bg-atelier-peach px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
+      <section className="py-12 md:py-14 bg-atelier-peach px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-luxury-champagne font-semibold">
@@ -90,37 +78,20 @@ export default function Home() {
             </p>
 
             {/* Section Filter Tabs */}
-            <div className="flex justify-center items-center space-x-2 mt-8">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-1.5 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
-                  activeTab === 'all'
-                    ? 'bg-luxury-charcoal text-white shadow-xs'
-                    : 'bg-white/80 border border-luxury-charcoal/10 text-luxury-charcoal hover:bg-white'
-                }`}
-              >
-                All Creations
-              </button>
-              <button
-                onClick={() => setActiveTab('embroidered')}
-                className={`px-4 py-1.5 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
-                  activeTab === 'embroidered'
-                    ? 'bg-luxury-charcoal text-white shadow-xs'
-                    : 'bg-white/80 border border-luxury-charcoal/10 text-luxury-charcoal hover:bg-white'
-                }`}
-              >
-                Embroidered Section
-              </button>
-              <button
-                onClick={() => setActiveTab('printed')}
-                className={`px-4 py-1.5 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
-                  activeTab === 'printed'
-                    ? 'bg-luxury-charcoal text-white shadow-xs'
-                    : 'bg-white/80 border border-luxury-charcoal/10 text-luxury-charcoal hover:bg-white'
-                }`}
-              >
-                Printed Section
-              </button>
+            <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
+              {['All', 'Co-ords', 'Tops', 'Jackets', 'Dresses'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-4 py-1.5 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
+                    activeTab === tab
+                      ? 'bg-luxury-charcoal text-white shadow-xs'
+                      : 'bg-white/80 border border-luxury-charcoal/10 text-luxury-charcoal hover:bg-white'
+                  }`}
+                >
+                  {tab === 'All' ? 'All Pieces' : tab}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -136,7 +107,7 @@ export default function Home() {
             </div>
           ) : (
             <div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
                 {displayedArrivals.map((product) => (
                   <ProductCard
                     key={product._id}
@@ -149,20 +120,12 @@ export default function Home() {
               {/* View Section in Shop CTA */}
               <div className="text-center mt-12">
                 <Link
-                  to={
-                    activeTab === 'embroidered'
-                      ? '/shop?collection=embroidery-collection'
-                      : activeTab === 'printed'
-                      ? '/shop?collection=print-collection'
-                      : '/shop'
-                  }
+                  to={activeTab === 'All' ? '/shop' : `/shop?category=${activeTab}`}
                   className="inline-block bg-luxury-charcoal hover:bg-luxury-champagne text-white text-xs uppercase tracking-luxury px-8 py-3.5 transition-colors duration-300 rounded-sm font-semibold"
                 >
-                  {activeTab === 'embroidered'
-                    ? 'Explore Full Embroidered Collection &rarr;'
-                    : activeTab === 'printed'
-                    ? 'Explore Full Print Collection &rarr;'
-                    : 'Explore All Creations &rarr;'}
+                  {activeTab === 'All'
+                    ? 'Explore All Creations →'
+                    : `Explore ${activeTab} →`}
                 </Link>
               </div>
             </div>
@@ -180,9 +143,9 @@ export default function Home() {
       <FeaturedCollection />
 
       {/* 7. Bestsellers (The Most Wanted) */}
-      <section className="py-20 bg-atelier-sky px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
+      <section className="py-12 md:py-14 bg-atelier-sky px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-8 md:mb-10">
             <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-luxury-champagne font-semibold">
               Most Wanted
             </span>

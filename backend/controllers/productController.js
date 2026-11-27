@@ -10,7 +10,12 @@ export const getProducts = async (req, res) => {
     // 1. Filter by category
     if (category) {
       const catLower = category.toLowerCase();
-      products = products.filter(p => p.category.toLowerCase() === catLower);
+      products = products.filter(p => {
+        const pCat = (p.category || '').toLowerCase();
+        if (catLower === 'bottoms' && (pCat === 'bottoms' || pCat === 'trousers')) return true;
+        if (catLower === 'trousers' && (pCat === 'bottoms' || pCat === 'trousers')) return true;
+        return pCat === catLower;
+      });
     }
 
     // 2. Filter by collection
@@ -38,7 +43,7 @@ export const getProducts = async (req, res) => {
     // 4. Filter by size
     if (size) {
       const sizeUpper = size.toUpperCase();
-      products = products.filter(p => p.sizes && p.sizes.includes(sizeUpper));
+      products = products.filter(p => p.sizes && p.sizes.some(s => s.toUpperCase() === sizeUpper));
     }
 
     // 5. Filter by color

@@ -18,12 +18,11 @@ export default function MobileMenu({ isOpen, onClose }) {
   const menuItems = {
     shop: [
       { name: 'All Products', link: '/shop' },
-      { name: 'Dresses', link: '/shop?category=Dresses' },
-      { name: 'Tops', link: '/shop?category=Tops' },
-      { name: 'Jackets', link: '/shop?category=Jackets' },
       { name: 'Co-ords', link: '/shop?category=Co-ords' },
-      { name: 'Trousers', link: '/shop?category=Trousers' },
-      { name: 'Gowns', link: '/shop?category=Gowns' },
+      { name: 'Dresses', link: '/shop?category=Dresses' },
+      { name: 'Tops & Shirts', link: '/shop?category=Tops' },
+      { name: 'Jackets & Blazers', link: '/shop?category=Jackets' },
+      { name: 'Bottoms & Trousers', link: '/shop?category=Bottoms' },
     ],
     collections: [
       { name: 'Embroidery Collection', link: '/shop?collection=embroidery-collection' },

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Mail, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export default function SizeGuideModal({ isOpen, onClose }) {
   const [unit, setUnit] = useState('INCHES'); // 'INCHES' or 'CM'
@@ -25,109 +25,112 @@ export default function SizeGuideModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose}></div>
+      <div 
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" 
+        onClick={onClose}
+      />
 
       {/* Modal Box */}
-      <div className="relative bg-luxury-ivory w-full max-w-2xl p-6 md:p-8 shadow-2xl border border-luxury-charcoal/5 z-10 rounded-sm max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-white w-full max-w-xl p-6 md:p-8 shadow-2xl border border-luxury-charcoal/10 z-10 rounded-sm">
         
         {/* Close Button */}
         <button 
           onClick={onClose} 
-          className="absolute top-6 right-6 text-luxury-charcoal/70 hover:text-luxury-charcoal"
+          className="absolute top-5 right-5 text-luxury-charcoal/60 hover:text-luxury-charcoal p-1 transition-colors"
           aria-label="Close size guide"
         >
-          <X strokeWidth={1} size={24} />
+          <X strokeWidth={1.5} size={22} />
         </button>
 
-        {/* Title */}
-        <div className="border-b border-luxury-charcoal/10 pb-4 mb-6">
-          <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-luxury-champagne font-semibold block mb-1">
-            Updated SIZING for HOUSE OF SIMONS
+        {/* Header */}
+        <div className="text-center pb-4 mb-5 border-b border-luxury-charcoal/10">
+          <span className="text-[10px] uppercase tracking-[0.3em] text-luxury-champagne font-semibold block mb-1">
+            House of Simons
           </span>
-          <h3 className="font-serif text-2xl uppercase tracking-luxury text-luxury-charcoal font-semibold">
-            SIZING
+          <h3 className="font-serif text-2xl uppercase tracking-luxury text-luxury-charcoal font-medium">
+            Size Guide & Measurements
           </h3>
         </div>
 
-        {/* Official Atelier Sizing Statement */}
-        <div className="bg-white p-5 border border-luxury-charcoal/10 rounded-sm mb-6 space-y-3 text-xs text-luxury-charcoal/90 font-light leading-relaxed">
-          <p>
-            We use our own formula for sizing. Garments are made in sizes that are suited for that particular style. Discretion to assign sizes to each style is our own. Our sizes cater to body measurements corresponding to UK size 6 to 18. Many of our styles are made in a <strong className="font-semibold text-luxury-charcoal italic">free size, one size fits all, max plus sizes or can be customised!</strong>
-          </p>
-          <p>
-            Yes, a petite size person, as well as a plus size person can wear our free size garments. For further assistance, do take some time to read our size instruction that accompanies every style displayed on this site. We are happy to clarify your queries, if any, about specific measurements / sizes etc. if you email us, before you decide to make your purchase.
-          </p>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pt-2 border-t border-luxury-charcoal/5 gap-2">
-            <span className="font-serif text-xs tracking-wider uppercase text-luxury-champagne font-semibold">
-              thank you
-            </span>
-            <a 
-              href="mailto:online@houseofsimons.com"
-              className="text-[11px] text-luxury-charcoal hover:text-luxury-champagne font-medium flex items-center space-x-1"
-            >
-              <Mail size={12} className="text-luxury-champagne" />
-              <span>Email queries: <strong>online@houseofsimons.com</strong></span>
-            </a>
-          </div>
-        </div>
-
         {/* Unit Selector */}
-        <div className="flex items-center justify-between border-b border-luxury-charcoal/10 pb-3 mb-4">
-          <span className="text-xs uppercase tracking-luxury font-semibold text-luxury-charcoal">
-            Standard Measurements Reference
+        <div className="flex items-center justify-between pb-3 mb-4">
+          <span className="text-xs uppercase tracking-widest font-medium text-luxury-charcoal/70">
+            Standard Measurements
           </span>
-          <div className="flex space-x-3">
+          <div className="inline-flex rounded-full bg-luxury-beige/50 p-1 border border-luxury-charcoal/10">
             <button
+              type="button"
               onClick={() => setUnit('INCHES')}
-              className={`text-xs uppercase tracking-luxury font-medium pb-1 border-b-2 transition-all ${
-                unit === 'INCHES' ? 'border-luxury-charcoal text-luxury-charcoal font-semibold' : 'border-transparent text-luxury-muted'
+              className={`px-3 py-1 text-[11px] font-medium tracking-wider rounded-full transition-all ${
+                unit === 'INCHES'
+                  ? 'bg-luxury-charcoal text-white shadow-sm'
+                  : 'text-luxury-charcoal/70 hover:text-luxury-charcoal'
               }`}
             >
-              Inches
+              INCHES
             </button>
             <button
+              type="button"
               onClick={() => setUnit('CM')}
-              className={`text-xs uppercase tracking-luxury font-medium pb-1 border-b-2 transition-all ${
-                unit === 'CM' ? 'border-luxury-charcoal text-luxury-charcoal font-semibold' : 'border-transparent text-luxury-muted'
+              className={`px-3 py-1 text-[11px] font-medium tracking-wider rounded-full transition-all ${
+                unit === 'CM'
+                  ? 'bg-luxury-charcoal text-white shadow-sm'
+                  : 'text-luxury-charcoal/70 hover:text-luxury-charcoal'
               }`}
             >
-              Centimeters (CM)
+              CM
             </button>
           </div>
         </div>
 
-        {/* Measurements Grid */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        {/* Measurements Table */}
+        <div className="overflow-x-auto border border-luxury-charcoal/10 rounded-sm">
+          <table className="w-full text-center text-xs">
             <thead>
-              <tr className="border-b border-luxury-charcoal/10 text-luxury-muted uppercase tracking-wider">
-                <th className="py-2.5 font-semibold">Size</th>
-                <th className="py-2.5 font-semibold">Bust ({unit})</th>
-                <th className="py-2.5 font-semibold">Waist ({unit})</th>
-                <th className="py-2.5 font-semibold">Hip ({unit})</th>
-                <th className="py-2.5 font-semibold">Length ({unit})</th>
+              <tr className="bg-luxury-beige/40 border-b border-luxury-charcoal/10 text-luxury-charcoal uppercase tracking-wider font-semibold text-[11px]">
+                <th className="py-3 px-3">Size</th>
+                <th className="py-3 px-3">Bust ({unit})</th>
+                <th className="py-3 px-3">Waist ({unit})</th>
+                <th className="py-3 px-3">Hip ({unit})</th>
+                <th className="py-3 px-3">Length ({unit})</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-luxury-charcoal/5">
               {measurements.map((row) => (
-                <tr key={row.size} className="border-b border-luxury-charcoal/5 text-luxury-charcoal hover:bg-luxury-beige/25 transition-colors">
-                  <td className="py-2.5 font-semibold">{row.size}</td>
-                  <td className="py-2.5">{formatVal(row.bust)}</td>
-                  <td className="py-2.5">{formatVal(row.waist)}</td>
-                  <td className="py-2.5">{formatVal(row.hip)}</td>
-                  <td className="py-2.5">{formatVal(row.length)}</td>
+                <tr key={row.size} className="hover:bg-luxury-beige/20 transition-colors">
+                  <td className="py-3 px-3 font-semibold text-luxury-charcoal">{row.size}</td>
+                  <td className="py-3 px-3 text-luxury-charcoal/80">{formatVal(row.bust)}</td>
+                  <td className="py-3 px-3 text-luxury-charcoal/80">{formatVal(row.waist)}</td>
+                  <td className="py-3 px-3 text-luxury-charcoal/80">{formatVal(row.hip)}</td>
+                  <td className="py-3 px-3 text-luxury-charcoal/80">{formatVal(row.length)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        {/* Additional guidance */}
-        <div className="mt-6 bg-luxury-beige/40 p-4 border-l-2 border-luxury-champagne text-[11px] text-luxury-muted space-y-1.5 rounded-r">
-          <p className="font-semibold text-luxury-charcoal uppercase tracking-luxury text-[10px]">HOW TO MEASURE:</p>
-          <p><strong>Bust:</strong> Measure around the fullest part of your chest with your arms relaxed.</p>
-          <p><strong>Waist:</strong> Measure around your natural waistline, keeping the tape comfortably loose.</p>
-          <p><strong>Hip:</strong> Measure around the widest part of your hips (approx. 8 inches below natural waist).</p>
+        {/* Compact How to Measure Guide */}
+        <div className="mt-5 pt-4 border-t border-luxury-charcoal/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-luxury-muted">
+          <div>
+            <span className="font-semibold text-luxury-charcoal uppercase tracking-wider block text-[10px] mb-0.5">Bust</span>
+            <span>Measure around the fullest part of your chest.</span>
+          </div>
+          <div>
+            <span className="font-semibold text-luxury-charcoal uppercase tracking-wider block text-[10px] mb-0.5">Waist</span>
+            <span>Measure around your natural waistline.</span>
+          </div>
+          <div>
+            <span className="font-semibold text-luxury-charcoal uppercase tracking-wider block text-[10px] mb-0.5">Hip</span>
+            <span>Measure around the fullest part of your hips.</span>
+          </div>
+        </div>
+
+        {/* Custom Sizing Note */}
+        <div className="mt-4 p-3 bg-luxury-champagne/10 border border-luxury-champagne/30 rounded-sm text-center">
+          <p className="text-[11px] text-luxury-charcoal font-medium">
+            <span className="font-semibold uppercase tracking-wider text-luxury-champagne mr-1.5">Custom Fit:</span>
+            Select <span className="font-semibold underline">Customize</span> on any product to enter your exact body measurements for tailored atelier craftsmanship.
+          </p>
         </div>
 
       </div>

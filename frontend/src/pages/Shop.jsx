@@ -25,13 +25,13 @@ export default function Shop() {
   const currentSort = searchParams.get('sort') || 'featured';
 
   // Available filters configuration
-  const categoriesList = ['All', 'Co-ords', 'Dresses', 'Tops', 'Jackets', 'Trousers'];
+  const categoriesList = ['All', 'Co-ords', 'Dresses', 'Tops', 'Jackets', 'Bottoms'];
   const collectionsList = [
     { label: 'All Collections', value: '' },
     { label: 'Embroidered Collection', value: 'embroidery-collection' },
     { label: 'Print Collection', value: 'print-collection' },
   ];
-  const sizesList = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  const sizesList = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Customize'];
   const colorsList = ['Off White', 'Beige', 'White', 'Blue', 'Sky Blue', 'Black', 'Pink', 'Light Pink', 'Green', 'Yellow', 'Red', 'Orange', 'Maroon', 'Aubergine', 'Multicolor'];
 
   const priceRanges = [
@@ -42,19 +42,57 @@ export default function Shop() {
     { label: '₹30,000+', min: '30000', max: '' },
   ];
 
-  // Helper to check craft / collection classification
-  const isEmbroideredProduct = (p) => {
-    return p.collections?.some((c) => c.toLowerCase().includes('embroid'));
-  };
+  // Category-wise grouped products
+  const coordsProducts = products.filter((p) => (p.category || '').toLowerCase() === 'co-ords');
+  const dressesProducts = products.filter((p) => (p.category || '').toLowerCase() === 'dresses');
+  const topsProducts = products.filter((p) => (p.category || '').toLowerCase() === 'tops');
+  const jacketsProducts = products.filter((p) => (p.category || '').toLowerCase() === 'jackets');
+  const bottomsProducts = products.filter(
+    (p) => (p.category || '').toLowerCase() === 'bottoms' || (p.category || '').toLowerCase() === 'trousers'
+  );
 
-  const isPrintProduct = (p) => {
-    return p.collections?.some((c) => c.toLowerCase().includes('print'));
-  };
-
-  // Grouped products
-  const embroideredProducts = products.filter(isEmbroideredProduct);
-  const printProducts = products.filter((p) => !isEmbroideredProduct(p) && isPrintProduct(p));
-  const otherProducts = products.filter((p) => !isEmbroideredProduct(p) && !isPrintProduct(p));
+  const categorySections = [
+    {
+      id: 'co-ords',
+      name: 'Co-ord Sets',
+      tagline: 'Matching Ensembles',
+      description: 'Artfully coordinated fluid pairings crafted for effortless elegance',
+      categoryParam: 'Co-ords',
+      items: coordsProducts,
+    },
+    {
+      id: 'dresses',
+      name: 'Dresses & Gowns',
+      tagline: 'Flowing Silhouettes',
+      description: 'Refined longline silhouettes, macramé lace detailing, and relaxed maxi cuts',
+      categoryParam: 'Dresses',
+      items: dressesProducts,
+    },
+    {
+      id: 'tops',
+      name: 'Tops & Shirts',
+      tagline: 'Artisanal Separates',
+      description: 'Watercolor botanicals, delicate sheer needlework, and tailored button-downs',
+      categoryParam: 'Tops',
+      items: topsProducts,
+    },
+    {
+      id: 'jackets',
+      name: 'Jackets & Blazers',
+      tagline: 'Statement Layering',
+      description: 'Tailored floral blazers, cutwork bomber jackets, and sheer outer layers',
+      categoryParam: 'Jackets',
+      items: jacketsProducts,
+    },
+    {
+      id: 'bottoms',
+      name: 'Bottoms & Trousers',
+      tagline: 'Fluid Tailoring',
+      description: 'Accordion-pleated trousers, relaxed mocha wide-legs, and embroidered pairings',
+      categoryParam: 'Bottoms',
+      items: bottomsProducts,
+    },
+  ].filter((sec) => sec.items.length > 0);
 
   // Fetch products matching parameters
   useEffect(() => {
@@ -150,19 +188,19 @@ export default function Shop() {
     <div className="bg-atelier-sage/50 min-h-screen font-sans">
 
       {/* Page Header */}
-      <div className="bg-atelier-peach border-b border-luxury-charcoal/5 py-12 md:py-16 text-center px-4">
+      <div className="bg-atelier-peach border-b border-luxury-charcoal/5 py-4 md:py-6 text-center px-4">
         <span className="text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-luxury-champagne font-semibold">
           House of Simons
         </span>
-        <h1 className="font-serif text-2xl md:text-4xl uppercase tracking-wider text-luxury-charcoal mt-2 font-light">
+        <h1 className="font-serif text-xl md:text-3xl uppercase tracking-wider text-luxury-charcoal mt-1 font-light">
           {getCollectionTitle()}
         </h1>
-        <p className="text-[10px] text-luxury-muted mt-2 uppercase tracking-luxury max-w-md mx-auto leading-relaxed">
+        <p className="text-[10px] text-luxury-muted mt-1 uppercase tracking-luxury max-w-md mx-auto leading-relaxed">
           Contemporary silhouettes designed for luxury presence and confidence.
         </p>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 flex">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-6 flex">
 
         {/* SIDEBAR FILTERS (Desktop) */}
         <aside className="w-64 flex-none pr-8 hidden lg:block border-r border-luxury-charcoal/5">
@@ -214,12 +252,12 @@ export default function Shop() {
           {/* Size Filter */}
           <div className="mb-8">
             <h4 className="text-[10px] uppercase tracking-luxury text-luxury-charcoal font-semibold mb-3">Size</h4>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {sizesList.map((size) => (
                 <button
                   key={size}
                   onClick={() => updateFilter('size', currentSize === size ? '' : size)}
-                  className={`border text-[10px] font-medium w-8 h-8 flex items-center justify-center rounded-sm transition-all ${
+                  className={`border text-[10px] font-medium min-w-[32px] h-8 px-2 flex items-center justify-center rounded-sm transition-all uppercase tracking-wider ${
                     currentSize === size
                       ? 'border-luxury-charcoal bg-luxury-charcoal text-white'
                       : 'border-luxury-charcoal/10 hover:border-luxury-charcoal bg-white text-luxury-charcoal'
@@ -291,62 +329,28 @@ export default function Shop() {
         {/* PRODUCTS AREA */}
         <main className="min-w-0 flex-1 pl-0 lg:pl-8">
 
-          {/* Top Section Tabs Switcher */}
-          <div className="flex flex-wrap items-center gap-2 mb-6 pb-4 border-b border-luxury-charcoal/10">
-            <button
-              onClick={() => updateFilter('collection', '')}
-              className={`px-4 py-2 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
-                !currentCollection
-                  ? 'bg-luxury-charcoal text-white shadow-xs'
-                  : 'bg-white border border-luxury-charcoal/15 text-luxury-charcoal hover:border-luxury-charcoal'
-              }`}
-            >
-              All Sections {!loading && `(${products.length})`}
-            </button>
-
-            <button
-              onClick={() => updateFilter('collection', 'embroidery-collection')}
-              className={`px-4 py-2 text-xs uppercase tracking-luxury rounded-sm transition-all flex items-center space-x-1.5 font-medium ${
-                currentCollection.toLowerCase().includes('embroid')
-                  ? 'bg-luxury-charcoal text-white shadow-xs'
-                  : 'bg-white border border-luxury-charcoal/15 text-luxury-charcoal hover:border-luxury-charcoal'
-              }`}
-            >
-              <span>Embroidered Section</span>
-              {!loading && (
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                  currentCollection.toLowerCase().includes('embroid')
-                    ? 'bg-white/20 text-white'
-                    : 'bg-luxury-charcoal/5 text-luxury-muted'
-                }`}>
-                  {currentCollection.toLowerCase().includes('embroid') ? products.length : embroideredProducts.length}
-                </span>
-              )}
-            </button>
-
-            <button
-              onClick={() => updateFilter('collection', 'print-collection')}
-              className={`px-4 py-2 text-xs uppercase tracking-luxury rounded-sm transition-all flex items-center space-x-1.5 font-medium ${
-                currentCollection.toLowerCase().includes('print')
-                  ? 'bg-luxury-charcoal text-white shadow-xs'
-                  : 'bg-white border border-luxury-charcoal/15 text-luxury-charcoal hover:border-luxury-charcoal'
-              }`}
-            >
-              <span>Printed Section</span>
-              {!loading && (
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                  currentCollection.toLowerCase().includes('print')
-                    ? 'bg-white/20 text-white'
-                    : 'bg-luxury-charcoal/5 text-luxury-muted'
-                }`}>
-                  {currentCollection.toLowerCase().includes('print') ? products.length : printProducts.length}
-                </span>
-              )}
-            </button>
+          {/* Top Category Tabs Switcher */}
+          <div className="flex flex-wrap items-center gap-2 mb-3 pb-3 border-b border-luxury-charcoal/10">
+            {categoriesList.map((cat) => {
+              const isSelected = (!currentCategory && cat === 'All') || (currentCategory.toLowerCase() === cat.toLowerCase());
+              return (
+                <button
+                  key={cat}
+                  onClick={() => updateFilter('category', cat === 'All' ? '' : cat)}
+                  className={`px-4 py-2 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
+                    isSelected
+                      ? 'bg-luxury-charcoal text-white shadow-xs'
+                      : 'bg-white border border-luxury-charcoal/15 text-luxury-charcoal hover:border-luxury-charcoal'
+                  }`}
+                >
+                  {cat === 'All' ? 'All Categories' : cat}
+                </button>
+              );
+            })}
           </div>
 
           {/* Top Controls Row */}
-          <div className="flex flex-wrap justify-between items-center gap-y-3 mb-8 pb-4 border-b border-luxury-charcoal/5">
+          <div className="flex flex-wrap justify-between items-center gap-y-2 mb-4 pb-3 border-b border-luxury-charcoal/5">
             <div className="text-xs text-luxury-muted uppercase tracking-luxury">
               {products.length} {products.length === 1 ? 'Creation' : 'Creations'} Total
             </div>
@@ -380,10 +384,10 @@ export default function Shop() {
 
           {/* Loading Skeleton */}
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-5">
               {[...Array(8)].map((_, i) => (
                 <div key={i} className="animate-pulse flex flex-col space-y-4">
-                  <div className="aspect-[4/5] bg-luxury-beige rounded-sm"></div>
+                  <div className="aspect-[3/4] bg-luxury-beige rounded-sm"></div>
                   <div className="h-4 bg-luxury-beige w-2/3"></div>
                   <div className="h-4 bg-luxury-beige w-1/3"></div>
                 </div>
@@ -391,19 +395,35 @@ export default function Shop() {
             </div>
           ) : products.length === 0 ? (
             /* Empty State */
-            <div className="text-center py-24 bg-white border border-luxury-charcoal/5 rounded-sm">
-              <p className="font-serif text-lg text-luxury-charcoal/50">No products found matching filters.</p>
-              <button
-                onClick={clearAllFilters}
-                className="mt-6 bg-luxury-charcoal hover:bg-luxury-champagne text-white text-xs uppercase tracking-luxury px-6 py-3 transition-colors duration-300 rounded-sm"
-              >
-                Reset All Filters
-              </button>
+            <div className="text-center py-20 bg-white border border-luxury-charcoal/5 rounded-sm px-6">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-luxury-champagne font-semibold block mb-2">
+                House of Simons Atelier
+              </span>
+              <p className="font-serif text-xl text-luxury-charcoal">
+                {currentCategory ? `No ${currentCategory} available currently` : 'No creations found matching filters'}
+              </p>
+              <p className="text-xs text-luxury-muted mt-2 max-w-md mx-auto uppercase tracking-luxury">
+                New designer pieces and upcoming releases are in production. Explore our signature Co-ord sets and dresses.
+              </p>
+              <div className="mt-6 flex justify-center gap-3">
+                <button
+                  onClick={() => updateFilter('category', 'Co-ords')}
+                  className="bg-luxury-charcoal hover:bg-luxury-champagne text-white text-xs uppercase tracking-luxury px-6 py-3 transition-colors duration-300 rounded-sm"
+                >
+                  View Co-ord Sets
+                </button>
+                <button
+                  onClick={clearAllFilters}
+                  className="border border-luxury-charcoal/20 text-luxury-charcoal hover:border-luxury-charcoal text-xs uppercase tracking-luxury px-6 py-3 transition-colors duration-300 rounded-sm"
+                >
+                  View All Collections
+                </button>
+              </div>
             </div>
           ) : currentCollection ? (
             /* SINGLE COLLECTION VIEW */
             <div>
-              <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-luxury-charcoal/10 pb-4 mb-8 gap-2">
+              <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-luxury-charcoal/10 pb-2.5 mb-5 gap-2">
                 <div>
                   <span className="text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-luxury-champagne font-semibold block">
                     {currentCollection.toLowerCase().includes('embroid') ? 'Artisanal Craftsmanship' : 'Signature Motifs'}
@@ -422,7 +442,7 @@ export default function Shop() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-5">
                 {products.map((product) => (
                   <ProductCard
                     key={product._id}
@@ -433,39 +453,37 @@ export default function Shop() {
               </div>
             </div>
           ) : (
-            /* SEPARATED SECTIONS VIEW (ALL CREATIONS) */
-            <div className="space-y-16">
-
-              {/* 1. EMBROIDERED SECTION */}
-              {embroideredProducts.length > 0 && (
-                <section>
-                  <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-luxury-charcoal/10 pb-4 mb-8 gap-2">
+            /* SEPARATED SECTIONS VIEW (CATEGORY-WISE) */
+            <div className="space-y-8">
+              {categorySections.map((sec) => (
+                <section key={sec.id}>
+                  <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-luxury-charcoal/10 pb-2.5 mb-5 gap-2">
                     <div>
                       <span className="text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-luxury-champagne font-semibold block">
-                        Artisanal Needlework
+                        {sec.tagline}
                       </span>
                       <h2 className="font-serif text-xl md:text-2xl text-luxury-charcoal uppercase tracking-wider font-light mt-1">
-                        Embroidered Collection
+                        {sec.name}
                       </h2>
                       <p className="text-[11px] text-luxury-muted uppercase tracking-luxury mt-1 font-light">
-                        Intricate threadwork, delicate florals & textured couture craftsmanship
+                        {sec.description}
                       </p>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-[11px] uppercase tracking-luxury text-luxury-muted font-medium">
-                        {embroideredProducts.length} {embroideredProducts.length === 1 ? 'Creation' : 'Creations'}
+                        {sec.items.length} {sec.items.length === 1 ? 'Creation' : 'Creations'}
                       </span>
                       <button
-                        onClick={() => updateFilter('collection', 'embroidery-collection')}
+                        onClick={() => updateFilter('category', sec.categoryParam)}
                         className="text-[10px] uppercase tracking-widest text-luxury-charcoal font-semibold border-b border-luxury-charcoal/30 hover:border-luxury-charcoal pb-0.5"
                       >
-                        View Only Embroidered &rarr;
+                        View Only {sec.name} &rarr;
                       </button>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {embroideredProducts.map((product) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-5">
+                    {sec.items.map((product) => (
                       <ProductCard
                         key={product._id}
                         product={product}
@@ -474,74 +492,7 @@ export default function Shop() {
                     ))}
                   </div>
                 </section>
-              )}
-
-              {/* 2. PRINT SECTION */}
-              {printProducts.length > 0 && (
-                <section>
-                  <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-luxury-charcoal/10 pb-4 mb-8 gap-2">
-                    <div>
-                      <span className="text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-luxury-champagne font-semibold block">
-                        Signature Motifs
-                      </span>
-                      <h2 className="font-serif text-xl md:text-2xl text-luxury-charcoal uppercase tracking-wider font-light mt-1">
-                        Print Collection
-                      </h2>
-                      <p className="text-[11px] text-luxury-muted uppercase tracking-luxury mt-1 font-light">
-                        Vibrant watercolor botanicals, abstract geometries & contemporary sets
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="text-[11px] uppercase tracking-luxury text-luxury-muted font-medium">
-                        {printProducts.length} {printProducts.length === 1 ? 'Creation' : 'Creations'}
-                      </span>
-                      <button
-                        onClick={() => updateFilter('collection', 'print-collection')}
-                        className="text-[10px] uppercase tracking-widest text-luxury-charcoal font-semibold border-b border-luxury-charcoal/30 hover:border-luxury-charcoal pb-0.5"
-                      >
-                        View Only Printed &rarr;
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {printProducts.map((product) => (
-                      <ProductCard
-                        key={product._id}
-                        product={product}
-                        onQuickView={(p) => setSelectedProduct(p)}
-                      />
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* 3. OTHER CREATIONS (Fallback) */}
-              {otherProducts.length > 0 && (
-                <section>
-                  <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-luxury-charcoal/10 pb-4 mb-8 gap-2">
-                    <div>
-                      <h2 className="font-serif text-xl md:text-2xl text-luxury-charcoal uppercase tracking-wider font-light">
-                        More Atelier Creations
-                      </h2>
-                    </div>
-                    <div className="text-[11px] uppercase tracking-luxury text-luxury-muted font-medium">
-                      {otherProducts.length} {otherProducts.length === 1 ? 'Creation' : 'Creations'}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {otherProducts.map((product) => (
-                      <ProductCard
-                        key={product._id}
-                        product={product}
-                        onQuickView={(p) => setSelectedProduct(p)}
-                      />
-                    ))}
-                  </div>
-                </section>
-              )}
-
+              ))}
             </div>
           )}
         </main>
@@ -598,12 +549,12 @@ export default function Shop() {
             {/* Mobile Sizes */}
             <div className="mb-6">
               <h4 className="text-[10px] uppercase tracking-luxury text-luxury-charcoal font-semibold mb-3">Size</h4>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {sizesList.map((size) => (
                   <button
                     key={size}
                     onClick={() => updateFilter('size', currentSize === size ? '' : size)}
-                    className={`border text-xs font-semibold w-8 h-8 flex items-center justify-center rounded-sm ${
+                    className={`border text-xs font-semibold min-w-[32px] h-8 px-2 flex items-center justify-center rounded-sm uppercase tracking-wider ${
                       currentSize === size ? 'bg-luxury-charcoal text-white' : 'border-luxury-charcoal/10 bg-white'
                     }`}
                   >

@@ -55,7 +55,7 @@ export default function QuickViewModal({ product, onClose }) {
 
         {/* Left Side: Product Image Display with Multi-Angle View */}
         <div className="space-y-3 pr-0 md:pr-6">
-          <div className="group relative aspect-[4/5] w-full overflow-hidden bg-luxury-beige/30 rounded-sm border border-luxury-charcoal/5 flex items-center justify-center">
+          <div className="group relative aspect-[3/4] max-h-[480px] w-full overflow-hidden bg-[#FAF9F5] rounded-sm border border-luxury-charcoal/5 flex items-center justify-center p-2">
             <img
               src={product.images[activeImageIdx] || product.images[0]}
               alt={`${product.name} view ${activeImageIdx + 1}`}
@@ -96,7 +96,7 @@ export default function QuickViewModal({ product, onClose }) {
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIdx(idx)}
-                  className={`flex-none w-14 aspect-[4/5] overflow-hidden bg-luxury-beige rounded-sm border-2 transition-all ${
+                  className={`flex-none w-14 aspect-[3/4] overflow-hidden bg-[#FAF9F5] rounded-sm border-2 transition-all ${
                     activeImageIdx === idx
                       ? 'border-luxury-charcoal shadow-sm ring-1 ring-luxury-charcoal/20 opacity-100'
                       : 'border-transparent opacity-60 hover:opacity-100'
@@ -162,12 +162,12 @@ export default function QuickViewModal({ product, onClose }) {
                   Size: {selectedSize || 'Not listed'}
                 </label>
               </div>
-              <div className="flex space-x-2">
+              <div className="flex flex-wrap gap-2">
                 {(product.sizes || []).map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`w-9 h-9 border text-xs font-medium rounded-sm flex items-center justify-center transition-all ${selectedSize === size
+                    className={`h-9 px-3 min-w-[36px] border text-xs font-medium rounded-sm flex items-center justify-center transition-all uppercase tracking-wider ${selectedSize === size
                         ? 'border-luxury-charcoal bg-luxury-charcoal text-luxury-ivory'
                         : 'border-luxury-charcoal/10 hover:border-luxury-charcoal text-luxury-charcoal bg-white'
                       }`}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Heart, Plus, Minus, Star, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ShieldCheck, HelpCircle } from 'lucide-react';
+import { Heart, Plus, Minus, Star, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ShieldCheck, HelpCircle, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import api from '../utils/api.js';
@@ -27,6 +27,13 @@ export default function ProductDetail() {
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [qty, setQty] = useState(1);
+  const [customMeasurements, setCustomMeasurements] = useState({
+    bust: '',
+    waist: '',
+    hips: '',
+    height: '',
+    notes: '',
+  });
 
   // Modals State
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
@@ -88,12 +95,24 @@ export default function ProductDetail() {
 
   const handleAddToCart = () => {
     if (!canAddToBag) return;
-    addToCart(product, selectedSize, selectedColor, qty);
+    addToCart(
+      product,
+      selectedSize,
+      selectedColor,
+      qty,
+      selectedSize === 'Customize' ? customMeasurements : null
+    );
   };
 
   const handleBuyNow = () => {
     if (!canAddToBag) return;
-    addToCart(product, selectedSize, selectedColor, qty);
+    addToCart(
+      product,
+      selectedSize,
+      selectedColor,
+      qty,
+      selectedSize === 'Customize' ? customMeasurements : null
+    );
     navigate('/checkout');
   };
 
@@ -152,17 +171,17 @@ export default function ProductDetail() {
   };
 
   return (
-    <div className="bg-atelier-seafoam/50 min-h-screen font-sans pb-20">
+    <div className="bg-atelier-seafoam/50 min-h-screen font-sans pb-12 md:pb-16">
 
       {/* Detail Block Wrapper */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-5 md:py-8 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
 
         {/* LEFT PANEL: GALLERY WITH ZOOM VIEW */}
         <div className="space-y-4">
 
           {/* Main Visual Window with Multi-Angle Controls */}
           <div
-            className="group relative aspect-[4/5] bg-luxury-beige/30 rounded-sm overflow-hidden border border-luxury-charcoal/5 cursor-zoom-in flex items-center justify-center"
+            className="group relative aspect-[3/4] max-h-[520px] w-full max-w-[480px] mx-auto bg-[#FAF9F5] rounded-sm overflow-hidden border border-luxury-charcoal/5 cursor-zoom-in flex items-center justify-center p-2"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
@@ -216,7 +235,7 @@ export default function ProductDetail() {
                     key={idx}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`flex-none w-16 sm:w-20 aspect-[4/5] bg-luxury-beige rounded-sm overflow-hidden border-2 transition-all ${
+                    className={`flex-none w-16 sm:w-20 aspect-[3/4] bg-[#FAF9F5] rounded-sm overflow-hidden border-2 transition-all ${
                       activeImageIdx === idx
                         ? 'border-luxury-charcoal shadow-sm ring-1 ring-luxury-charcoal/20 opacity-100'
                         : 'border-transparent opacity-60 hover:opacity-100'
@@ -316,20 +335,104 @@ export default function ProductDetail() {
               </button>
             </div>
 
-            <div className="flex space-x-2">
+            <div className="flex flex-wrap gap-2">
               {(product.sizes || []).map((size) => (
                 <button
                   key={size}
                   onClick={() => setSelectedSize(size)}
-                  className={`w-10 h-10 border text-xs font-semibold rounded-sm flex items-center justify-center transition-all ${selectedSize === size
-                    ? 'border-luxury-charcoal bg-luxury-charcoal text-luxury-ivory shadow-sm'
-                    : 'border-luxury-charcoal/10 hover:border-luxury-charcoal text-luxury-charcoal bg-white'
-                    }`}
+                  className={`h-10 px-3.5 min-w-[40px] border text-xs font-semibold rounded-sm flex items-center justify-center transition-all uppercase tracking-wider ${
+                    selectedSize === size
+                      ? 'border-luxury-charcoal bg-luxury-charcoal text-luxury-ivory shadow-sm'
+                      : 'border-luxury-charcoal/10 hover:border-luxury-charcoal text-luxury-charcoal bg-white'
+                  }`}
                 >
                   {size}
                 </button>
               ))}
             </div>
+
+            {/* Custom Sizing Panel */}
+            {selectedSize === 'Customize' && (
+              <div className="mt-3.5 p-4 bg-white border border-luxury-champagne/50 rounded-sm shadow-xs fade-in-up">
+                <div className="flex items-center space-x-2 text-luxury-charcoal font-medium">
+                  <Sparkles size={14} className="text-luxury-champagne flex-none" />
+                  <span className="uppercase tracking-widest text-[11px] font-semibold">
+                    Atelier Custom Fit & Made-to-Measure
+                  </span>
+                </div>
+                <p className="text-luxury-muted text-[11px] mt-1 leading-relaxed font-light">
+                  Tailored to your bespoke measurements (XS–XXL custom cut). Enter your measurements below, or our styling atelier will connect with you directly via WhatsApp post-order.
+                </p>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+                  <div>
+                    <label className="text-[9px] uppercase tracking-wider text-luxury-muted block mb-1 font-medium">
+                      Bust (inches)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 36"
+                      value={customMeasurements.bust}
+                      onChange={(e) => setCustomMeasurements({ ...customMeasurements, bust: e.target.value })}
+                      className="w-full text-xs p-2 bg-luxury-ivory/50 border border-luxury-charcoal/15 focus:border-luxury-charcoal rounded-sm outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[9px] uppercase tracking-wider text-luxury-muted block mb-1 font-medium">
+                      Waist (inches)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 30"
+                      value={customMeasurements.waist}
+                      onChange={(e) => setCustomMeasurements({ ...customMeasurements, waist: e.target.value })}
+                      className="w-full text-xs p-2 bg-luxury-ivory/50 border border-luxury-charcoal/15 focus:border-luxury-charcoal rounded-sm outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[9px] uppercase tracking-wider text-luxury-muted block mb-1 font-medium">
+                      Hips (inches)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 40"
+                      value={customMeasurements.hips}
+                      onChange={(e) => setCustomMeasurements({ ...customMeasurements, hips: e.target.value })}
+                      className="w-full text-xs p-2 bg-luxury-ivory/50 border border-luxury-charcoal/15 focus:border-luxury-charcoal rounded-sm outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[9px] uppercase tracking-wider text-luxury-muted block mb-1 font-medium">
+                      Height (ft / in)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 5'6&quot;"
+                      value={customMeasurements.height}
+                      onChange={(e) => setCustomMeasurements({ ...customMeasurements, height: e.target.value })}
+                      className="w-full text-xs p-2 bg-luxury-ivory/50 border border-luxury-charcoal/15 focus:border-luxury-charcoal rounded-sm outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-2.5">
+                  <label className="text-[9px] uppercase tracking-wider text-luxury-muted block mb-1 font-medium">
+                    Special Fitting Notes (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Extra sleeve length, high waist preference"
+                    value={customMeasurements.notes}
+                    onChange={(e) => setCustomMeasurements({ ...customMeasurements, notes: e.target.value })}
+                    className="w-full text-xs p-2 bg-luxury-ivory/50 border border-luxury-charcoal/15 focus:border-luxury-charcoal rounded-sm outline-none"
+                  />
+                </div>
+              </div>
+            )}
+
             <p className="mt-3 max-w-xl text-xs font-light leading-relaxed text-luxury-muted">
               {product.sizeDescription || 'Sizes are assigned for this style using the House of Simons sizing formula. Please check the measurement guide and email us for garment-specific measurement help before ordering.'}
             </p>

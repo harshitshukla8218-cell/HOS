@@ -36,12 +36,12 @@ export default function ProductCard({ product, onQuickView }) {
       }}
     >
       {/* Product Image Area */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-luxury-beige rounded-sm">
-        <Link to={`/products/${product.slug}`}>
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FAF9F5] rounded-sm flex items-center justify-center p-2">
+        <Link to={`/products/${product.slug}`} className="w-full h-full flex items-center justify-center">
           <img
             src={hovered && product.images[1] ? product.images[1] : product.images[0]}
             alt={product.name}
-            className="w-full h-full object-cover object-top transition-all duration-700 ease-in-out group-hover:scale-[1.03]"
+            className="w-full h-full object-contain object-center transition-all duration-500 ease-out group-hover:scale-[1.03]"
             loading="lazy"
           />
         </Link>
@@ -112,7 +112,7 @@ export default function ProductCard({ product, onQuickView }) {
                     <button
                       key={size}
                       onClick={(e) => handleSelectSize(e, size)}
-                      className="border border-luxury-charcoal/10 hover:border-luxury-charcoal text-[9px] w-7 h-7 flex items-center justify-center font-medium transition-colors"
+                      className="border border-luxury-charcoal/10 hover:border-luxury-charcoal text-[9px] min-w-7 h-7 px-1.5 flex items-center justify-center font-medium transition-colors uppercase tracking-wider"
                     >
                       {size}
                     </button>
@@ -125,14 +125,14 @@ export default function ProductCard({ product, onQuickView }) {
       </div>
 
       {/* Info details */}
-      <div className="pt-4 pb-2 flex flex-col flex-1">
+      <div className="pt-3 pb-2 flex flex-col flex-1">
         <Link to={`/products/${product.slug}`} className="hover:text-luxury-champagne transition-colors" title={product.name}>
-          <h3 className="font-serif text-sm font-medium tracking-wide text-luxury-charcoal truncate">
+          <h3 className="font-serif text-[13px] md:text-sm font-medium tracking-wide text-luxury-charcoal truncate">
             {product.name}
           </h3>
         </Link>
         
-        <p className="text-[10px] text-luxury-muted mt-1 uppercase tracking-widest">
+        <p className="text-[9px] md:text-[10px] text-luxury-muted mt-0.5 uppercase tracking-widest">
           {product.category}
         </p>
 

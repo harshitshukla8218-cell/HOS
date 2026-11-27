@@ -38,7 +38,7 @@ export default function Header() {
       <header className="sticky top-0 bg-luxury-ivory/80 backdrop-blur-md z-40 border-b border-luxury-charcoal/5 transition-all duration-300 font-sans">
 
         {/* Main Header Row */}
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 grid grid-cols-3 items-center">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 md:py-3 grid grid-cols-3 items-center">
 
           {/* LEFT SECTION (Search & Menu Toggles & Social Icons) */}
           <div className="flex items-center space-x-4 md:space-x-6">
@@ -48,7 +48,7 @@ export default function Header() {
               className="md:hidden text-luxury-charcoal hover:scale-105 transition-transform"
               aria-label="Open navigation menu"
             >
-              <Menu strokeWidth={1.5} size={24} />
+              <Menu strokeWidth={1.5} size={22} />
             </button>
 
             {/* Search trigger */}
@@ -57,7 +57,7 @@ export default function Header() {
               className="text-luxury-charcoal hover:scale-105 transition-transform flex items-center space-x-2 flex-none"
               aria-label="Open search search window"
             >
-              <Search strokeWidth={1.2} size={20} />
+              <Search strokeWidth={1.2} size={18} />
               <span className="hidden md:inline text-xs uppercase tracking-luxury text-luxury-charcoal/60">Search</span>
             </button>
 
@@ -78,12 +78,12 @@ export default function Header() {
             </div>
           </div>
 
-          {/* CENTER SECTION (Centered Brand Logo - Large and Bold) */}
+          {/* CENTER SECTION (Centered Brand Logo - Refined Luxury Proportion) */}
           <div className="text-center flex flex-col items-center justify-center cursor-pointer" onClick={handleLogoClick}>
-            <span className="font-serif text-3xl sm:text-4.5xl md:text-5.5xl lg:text-6.5xl tracking-[0.18em] font-extrabold text-luxury-charcoal leading-none uppercase">
+            <span className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-4.5xl tracking-[0.2em] font-extrabold text-luxury-charcoal leading-none uppercase">
               HOS
             </span>
-            <span className="font-sans text-[8px] sm:text-[10px] md:text-[12px] lg:text-[14px] tracking-[0.42em] uppercase text-luxury-champagne font-black mt-1.5">
+            <span className="font-sans text-[7px] sm:text-[9px] md:text-[10px] lg:text-[11px] tracking-[0.38em] uppercase text-luxury-champagne font-bold mt-1">
               HOUSE OF SIMONS
             </span>
           </div>
@@ -96,7 +96,7 @@ export default function Header() {
               className="text-luxury-charcoal hover:scale-105 transition-transform hidden md:flex items-center space-x-1"
               aria-label="Go to customer profile"
             >
-              <User strokeWidth={1.2} size={20} />
+              <User strokeWidth={1.2} size={18} />
               <span className="text-xs uppercase tracking-luxury text-luxury-charcoal/60">
                 {user ? user.name.split(' ')[0] : 'Account'}
               </span>
@@ -108,7 +108,7 @@ export default function Header() {
               className="relative text-luxury-charcoal hover:scale-105 transition-transform flex items-center"
               aria-label="Go to saved wishlist"
             >
-              <Heart strokeWidth={1.2} size={20} />
+              <Heart strokeWidth={1.2} size={18} />
               {wishlistCount > 0 && (
                 <span className="absolute -top-1.5 -right-2 bg-luxury-champagne text-white text-[8px] font-sans w-4 h-4 rounded-full flex items-center justify-center font-semibold">
                   {wishlistCount}
@@ -122,7 +122,7 @@ export default function Header() {
               className="relative text-luxury-charcoal hover:scale-105 transition-transform flex items-center"
               aria-label="Open shopping bag drawer"
             >
-              <ShoppingBag strokeWidth={1.2} size={20} />
+              <ShoppingBag strokeWidth={1.2} size={18} />
               {cartCount > 0 && (
                 <span className="absolute -top-1.5 -right-2 bg-luxury-charcoal text-luxury-ivory text-[8px] font-sans w-4 h-4 rounded-full flex items-center justify-center font-semibold">
                   {cartCount}
@@ -137,27 +137,24 @@ export default function Header() {
           className="hidden md:flex justify-center border-t border-luxury-charcoal/5 py-1.5 relative"
           onMouseLeave={() => setActiveTab(null)}
         >
-          <nav className="flex space-x-8 text-[11px] uppercase tracking-widest font-medium text-luxury-charcoal/80">
+          <nav className="flex space-x-6 lg:space-x-7 text-[11px] uppercase tracking-widest font-medium text-luxury-charcoal/80">
             <Link
               to="/shop?collection=new-arrivals"
               className="hover:text-luxury-champagne transition-colors py-1"
-              onMouseEnter={() => handleNavHover('NEW ARRIVALS')}
             >
               New Arrivals
             </Link>
 
             <Link
-              to="/shop"
+              to="/shop?category=Co-ords"
               className="hover:text-luxury-champagne transition-colors py-1"
-              onMouseEnter={() => handleNavHover('SHOP')}
             >
-              Shop
+              Co-ords
             </Link>
 
             <Link
               to="/shop?category=Dresses"
               className="hover:text-luxury-champagne transition-colors py-1"
-              onMouseEnter={() => handleNavHover('DRESSES')}
             >
               Dresses
             </Link>
@@ -165,47 +162,45 @@ export default function Header() {
             <Link
               to="/shop?category=Tops"
               className="hover:text-luxury-champagne transition-colors py-1"
-              onMouseEnter={() => handleNavHover('TOPS')}
             >
               Tops
             </Link>
 
             <Link
-              to="/shop?category=Trousers"
+              to="/shop?category=Jackets"
               className="hover:text-luxury-champagne transition-colors py-1"
-              onMouseEnter={() => handleNavHover('BOTTOMS')}
+            >
+              Jackets
+            </Link>
+
+            <Link
+              to="/shop?category=Bottoms"
+              className="hover:text-luxury-champagne transition-colors py-1"
             >
               Bottoms
             </Link>
 
-            <Link
-              to="/shop"
-              className="hover:text-luxury-champagne transition-colors py-1"
+            <button
+              type="button"
+              className="hover:text-luxury-champagne transition-colors py-1 uppercase tracking-widest"
               onMouseEnter={() => handleNavHover('COLLECTIONS')}
+              onClick={() => navigate('/shop')}
             >
               Collections
-            </Link>
+            </button>
 
-            <Link
-              to="/shop"
-              className="hover:text-luxury-champagne transition-colors py-1"
+            <button
+              type="button"
+              className="hover:text-luxury-champagne transition-colors py-1 uppercase tracking-widest"
               onMouseEnter={() => handleNavHover('OCCASION EDIT')}
+              onClick={() => navigate('/shop')}
             >
               Occasion Edit
-            </Link>
-
-            <Link
-              to="/shop?collection=limited-edition"
-              className="hover:text-luxury-champagne transition-colors py-1"
-              onMouseEnter={() => handleNavHover('CELEBRITY EDIT')}
-            >
-              Celebrity Edit
-            </Link>
+            </button>
 
             <Link
               to="/shop?discount=true"
               className="text-red-800 hover:text-red-600 transition-colors py-1 font-semibold"
-              onMouseEnter={() => handleNavHover('SALE')}
             >
               Sale
             </Link>

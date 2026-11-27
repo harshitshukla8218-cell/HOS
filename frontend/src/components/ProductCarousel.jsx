@@ -26,7 +26,7 @@ export default function ProductCarousel({ products, onQuickView }) {
         {products.map((product) => (
           <div 
             key={product._id} 
-            className="flex-none w-[260px] md:w-[300px] snap-start"
+            className="flex-none w-[220px] sm:w-[240px] md:w-[260px] snap-start"
           >
             <ProductCard product={product} onQuickView={onQuickView} />
           </div>
