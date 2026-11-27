@@ -37,13 +37,12 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative w-full h-[80vh] md:h-[90vh] overflow-hidden bg-luxury-beige">
+    <section className="relative w-full h-[52vh] md:h-[65vh] overflow-hidden bg-luxury-beige">
       {/* Background Media with Automatic Cross-fade Carousel */}
       <div className="absolute inset-0 select-none pointer-events-none">
         {slides.map((imgUrl, index) => (
           <img
             key={imgUrl}
-            src={imgUrl}
             alt={`Luxury Fashion Hero Slide ${index + 1}`}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms] ease-in-out"
             onError={(event) => {
@@ -52,10 +51,11 @@ export default function Hero() {
                 event.currentTarget.src = fallbackImage;
               }
             }}
+            src={imgUrl}
             style={{
               opacity: index === currentImageIndex ? 1 : 0,
               zIndex: index === currentImageIndex ? 10 : 0,
-              transform: index === currentImageIndex ? 'scale(1.05)' : 'scale(1.0)',
+              transform: index === currentImageIndex ? 'scale(1.04)' : 'scale(1.0)',
               transitionProperty: 'opacity, transform',
               transitionDuration: '1500ms',
               transitionTimingFunction: 'ease-in-out'
@@ -71,33 +71,33 @@ export default function Hero() {
       <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-4 z-30">
 
         {/* Subtitle Label */}
-        <span className="text-xs md:text-sm uppercase tracking-[0.35em] text-white font-semibold mb-3 md:mb-5 drop-shadow-sm fade-in-up">
+        <span className="text-[10px] md:text-xs uppercase tracking-[0.35em] text-white font-semibold mb-2 md:mb-3 drop-shadow-sm fade-in-up">
           HOS — HOUSE OF SIMONS
         </span>
 
         {/* Heading */}
-        <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-white font-light mb-4 md:mb-6 tracking-wide max-w-3xl leading-tight drop-shadow-md uppercase fade-in-up">
+        <h1 className="font-serif text-2xl md:text-4xl lg:text-5xl text-white font-light mb-3 md:mb-4 tracking-wide max-w-3xl leading-tight drop-shadow-md uppercase fade-in-up">
           {cmsData.hero?.heading || "THE NEW STANDARD OF MODERN LUXURY"}
         </h1>
 
         {/* Subtext */}
-        <p className="text-xs md:text-sm text-white/90 font-sans font-light tracking-wide mb-8 md:mb-12 max-w-md leading-relaxed drop-shadow-sm fade-in-up">
+        <p className="text-[11px] md:text-xs text-white/90 font-sans font-light tracking-wide mb-5 md:mb-8 max-w-md leading-relaxed drop-shadow-sm fade-in-up">
           {cmsData.hero?.subheading || "Designed for women who define their own style."}
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 fade-in-up">
+        <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 fade-in-up">
 
           <button
             onClick={handleShop}
-            className="bg-atelier-coral hover:bg-luxury-gold text-white px-8 py-3.5 text-xs uppercase tracking-luxury font-medium border border-transparent hover:border-white transition-all duration-500 shadow-lg hover:scale-105 rounded-sm"
+            className="bg-atelier-coral hover:bg-luxury-gold text-white px-6 py-2.5 text-[11px] uppercase tracking-luxury font-medium border border-transparent hover:border-white transition-all duration-500 shadow-md hover:scale-105 rounded-sm"
           >
             SHOP NEW ARRIVALS
           </button>
 
           <button
             onClick={handleExplore}
-            className="bg-transparent hover:bg-white text-white hover:text-luxury-charcoal px-8 py-3.5 text-xs uppercase tracking-luxury font-medium border border-white/60 hover:border-white backdrop-blur-xs transition-all duration-500 hover:scale-105 rounded-sm"
+            className="bg-transparent hover:bg-white text-white hover:text-luxury-charcoal px-6 py-2.5 text-[11px] uppercase tracking-luxury font-medium border border-white/60 hover:border-white backdrop-blur-xs transition-all duration-500 hover:scale-105 rounded-sm"
           >
             EXPLORE COLLECTION
           </button>

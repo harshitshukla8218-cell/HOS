@@ -42,20 +42,20 @@ export default function QuickViewModal({ product, onClose }) {
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose}></div>
 
       {/* Modal Content Card */}
-      <div className="relative bg-luxury-ivory w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 p-6 md:p-8 shadow-2xl border border-luxury-charcoal/5 z-10 rounded-sm overflow-y-auto max-h-[92vh]">
+      <div className="relative bg-luxury-ivory w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 p-5 md:p-6 shadow-2xl border border-luxury-charcoal/5 z-10 rounded-sm overflow-y-auto max-h-[90vh]">
 
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-luxury-charcoal/70 hover:text-luxury-charcoal p-1.5 rounded-full hover:bg-black/5 transition-colors z-20"
+          className="absolute top-4 right-4 text-luxury-charcoal/70 hover:text-luxury-charcoal p-1.5 rounded-full hover:bg-black/5 transition-colors z-20"
           aria-label="Close details"
         >
-          <X strokeWidth={1.5} size={22} />
+          <X strokeWidth={1.5} size={20} />
         </button>
 
         {/* Left Side: Product Image Display with Multi-Angle View */}
-        <div className="space-y-3 pr-0 md:pr-6">
-          <div className="group relative aspect-[3/4] max-h-[480px] w-full overflow-hidden bg-[#FAF9F5] rounded-sm border border-luxury-charcoal/5 flex items-center justify-center p-2">
+        <div className="space-y-2 pr-0 md:pr-4">
+          <div className="group relative aspect-[3/4] max-h-[380px] w-full overflow-hidden bg-[#FAF9F5] rounded-sm border border-luxury-charcoal/5 flex items-center justify-center p-2">
             <img
               src={product.images[activeImageIdx] || product.images[0]}
               alt={`${product.name} view ${activeImageIdx + 1}`}

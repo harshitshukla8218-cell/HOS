@@ -188,14 +188,14 @@ export default function Shop() {
     <div className="bg-atelier-sage/50 min-h-screen font-sans">
 
       {/* Page Header */}
-      <div className="bg-atelier-peach border-b border-luxury-charcoal/5 py-4 md:py-6 text-center px-4">
+      <div className="bg-atelier-peach border-b border-luxury-charcoal/5 py-3 md:py-4.5 text-center px-4">
         <span className="text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-luxury-champagne font-semibold">
           House of Simons
         </span>
-        <h1 className="font-serif text-xl md:text-3xl uppercase tracking-wider text-luxury-charcoal mt-1 font-light">
+        <h1 className="font-serif text-lg md:text-2xl uppercase tracking-wider text-luxury-charcoal mt-0.5 font-light">
           {getCollectionTitle()}
         </h1>
-        <p className="text-[10px] text-luxury-muted mt-1 uppercase tracking-luxury max-w-md mx-auto leading-relaxed">
+        <p className="text-[9.5px] text-luxury-muted mt-0.5 uppercase tracking-luxury max-w-md mx-auto leading-relaxed">
           Contemporary silhouettes designed for luxury presence and confidence.
         </p>
       </div>

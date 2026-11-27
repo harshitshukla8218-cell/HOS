@@ -11,7 +11,7 @@ export default function FeaturedCollection() {
   };
 
   return (
-    <section className="relative w-full h-[65vh] overflow-hidden bg-luxury-nearblack">
+    <section className="relative w-full h-[38vh] md:h-[46vh] overflow-hidden bg-luxury-nearblack">
       {/* Background Media */}
       <div className="absolute inset-0 select-none pointer-events-none">
         <img
@@ -26,21 +26,21 @@ export default function FeaturedCollection() {
       {/* Content overlays */}
       <div className="absolute inset-0 flex flex-col justify-center items-start text-left px-8 md:px-24 z-10">
         <div className="max-w-xl">
-          <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-white/80 font-medium mb-3 block">
+          <span className="text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-white/80 font-medium mb-2 block">
             FEATURED EDIT
           </span>
 
-          <h2 className="font-serif text-3xl md:text-4xl font-light tracking-wide text-white uppercase mb-4 leading-tight">
+          <h2 className="font-serif text-2xl md:text-3.5xl font-light tracking-wide text-white uppercase mb-2 md:mb-3 leading-tight">
             {cmsData.featuredCollection?.heading || "THE SIGNATURE EDIT"}
           </h2>
 
-          <p className="text-xs md:text-sm text-white/90 font-sans font-light tracking-wide mb-8 leading-relaxed">
+          <p className="text-[11px] md:text-xs text-white/90 font-sans font-light tracking-wide mb-5 md:mb-6 leading-relaxed">
             {cmsData.featuredCollection?.subheading || "Where refined silhouettes meet modern femininity."}
           </p>
 
           <button
             onClick={handleExplore}
-            className="bg-atelier-coral hover:bg-transparent text-white px-8 py-3.5 text-xs uppercase tracking-luxury font-medium border border-transparent hover:border-white transition-all duration-500 rounded-sm"
+            className="bg-atelier-coral hover:bg-transparent text-white px-6 py-2.5 text-[11px] uppercase tracking-luxury font-medium border border-transparent hover:border-white transition-all duration-500 rounded-sm"
           >
             EXPLORE COLLECTION
           </button>

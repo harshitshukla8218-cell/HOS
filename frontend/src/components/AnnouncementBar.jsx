@@ -5,7 +5,7 @@ export default function AnnouncementBar() {
   const { cmsData } = useCMS();
 
   return (
-    <div className="bg-luxury-nearblack text-luxury-ivory text-[10px] uppercase tracking-luxury py-1.5 px-4 md:px-8 flex justify-between items-center z-50 relative border-b border-white/5 font-sans">
+    <div className="bg-luxury-nearblack text-luxury-ivory text-[9px] md:text-[10px] uppercase tracking-luxury py-1 px-4 md:px-8 flex justify-between items-center z-50 relative border-b border-white/5 font-sans">
       <div className="hidden md:block text-white/70">
         FREE SHIPPING ACROSS INDIA
       </div>

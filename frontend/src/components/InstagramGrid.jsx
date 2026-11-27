@@ -10,22 +10,22 @@ export default function InstagramGrid() {
   ];
 
   return (
-    <section className="py-20 bg-atelier-seafoam border-t border-luxury-charcoal/5 px-4 md:px-8 font-sans">
+    <section className="py-10 md:py-12 bg-atelier-seafoam border-t border-luxury-charcoal/5 px-4 md:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
 
         {/* Headings */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-6 md:mb-8">
           <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-luxury-muted font-semibold">
             Follow our journey
           </span>
-          <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest mt-2">
+          <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest mt-1">
             INSTAGRAM
           </h2>
           <a
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs uppercase tracking-luxury text-luxury-champagne hover:text-luxury-charcoal mt-2 inline-block font-semibold"
+            className="text-[11px] uppercase tracking-luxury text-luxury-champagne hover:text-luxury-charcoal mt-1 inline-block font-semibold"
           >
             @HOUSEOFSIMONS
           </a>

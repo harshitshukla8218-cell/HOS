@@ -12,15 +12,15 @@ export default function OccasionEdit() {
   ];
 
   return (
-    <section className="py-20 bg-atelier-marigold px-4 md:px-8 font-sans">
+    <section className="py-10 md:py-12 bg-atelier-marigold px-4 md:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
 
         {/* Headings */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-7 md:mb-8">
           <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest">
             DRESS FOR THE MOMENT
           </h2>
-          <p className="text-xs text-luxury-muted mt-3 uppercase tracking-luxury max-w-lg mx-auto font-light leading-relaxed">
+          <p className="text-[11px] text-luxury-muted mt-2 uppercase tracking-luxury max-w-lg mx-auto font-light leading-relaxed">
             Curated collections for every occasion.
           </p>
         </div>

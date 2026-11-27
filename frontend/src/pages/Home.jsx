@@ -64,26 +64,26 @@ export default function Home() {
       <CategoryGrid />
 
       {/* 3. New Arrivals (Just In) */}
-      <section className="py-12 md:py-14 bg-atelier-peach px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
+      <section className="py-8 md:py-10 bg-atelier-peach px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
+          <div className="text-center mb-6 md:mb-7">
             <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-luxury-champagne font-semibold">
               Discover HOS
             </span>
-            <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest mt-2">
+            <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest mt-1.5">
               JUST IN
             </h2>
-            <p className="text-xs text-luxury-muted mt-2 uppercase tracking-luxury max-w-sm mx-auto font-light">
+            <p className="text-[11px] text-luxury-muted mt-1.5 uppercase tracking-luxury max-w-sm mx-auto font-light">
               The latest pieces from House of Simons.
             </p>
 
             {/* Section Filter Tabs */}
-            <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
+            <div className="flex flex-wrap justify-center items-center gap-1.5 mt-5">
               {['All', 'Co-ords', 'Tops', 'Jackets', 'Dresses'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-4 py-1.5 text-xs uppercase tracking-luxury rounded-sm transition-all font-medium ${
+                  className={`px-3.5 py-1 text-[11px] uppercase tracking-luxury rounded-sm transition-all font-medium ${
                     activeTab === tab
                       ? 'bg-luxury-charcoal text-white shadow-xs'
                       : 'bg-white/80 border border-luxury-charcoal/10 text-luxury-charcoal hover:bg-white'
@@ -118,10 +118,10 @@ export default function Home() {
               </div>
 
               {/* View Section in Shop CTA */}
-              <div className="text-center mt-12">
+              <div className="text-center mt-7">
                 <Link
                   to={activeTab === 'All' ? '/shop' : `/shop?category=${activeTab}`}
-                  className="inline-block bg-luxury-charcoal hover:bg-luxury-champagne text-white text-xs uppercase tracking-luxury px-8 py-3.5 transition-colors duration-300 rounded-sm font-semibold"
+                  className="inline-block bg-luxury-charcoal hover:bg-luxury-champagne text-white text-[11px] uppercase tracking-luxury px-6 py-2.5 transition-colors duration-300 rounded-sm font-semibold"
                 >
                   {activeTab === 'All'
                     ? 'Explore All Creations →'
@@ -143,16 +143,16 @@ export default function Home() {
       <FeaturedCollection />
 
       {/* 7. Bestsellers (The Most Wanted) */}
-      <section className="py-12 md:py-14 bg-atelier-sky px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
+      <section className="py-8 md:py-10 bg-atelier-sky px-4 md:px-8 border-t border-b border-luxury-charcoal/5">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8 md:mb-10">
+          <div className="text-center mb-6 md:mb-7">
             <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-luxury-champagne font-semibold">
               Most Wanted
             </span>
-            <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest mt-2">
+            <h2 className="editorial-title-md text-luxury-charcoal uppercase tracking-widest mt-1.5">
               THE MOST WANTED
             </h2>
-            <p className="text-xs text-luxury-muted mt-2 uppercase tracking-luxury max-w-sm mx-auto font-light">
+            <p className="text-[11px] text-luxury-muted mt-1.5 uppercase tracking-luxury max-w-sm mx-auto font-light">
               Explore our best-selling signature designs.
             </p>
           </div>

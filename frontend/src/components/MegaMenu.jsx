@@ -31,16 +31,16 @@ export default function MegaMenu({ activeTab, onClose }) {
 
   return (
     <div 
-      className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-luxury-charcoal/10 shadow-lg z-40 transition-all duration-200 font-sans py-6 px-6 md:px-16 hidden md:block"
+      className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-luxury-charcoal/10 shadow-lg z-40 transition-all duration-200 font-sans py-4 px-6 md:px-12 hidden md:block"
       onMouseLeave={onClose}
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-4 gap-8 items-start">
+      <div className="max-w-5xl mx-auto grid grid-cols-4 gap-6 items-start">
         {/* Column 1: Categories */}
         <div>
-          <h4 className="text-[11px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-3">
+          <h4 className="text-[10px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-1.5 mb-2.5">
             Categories
           </h4>
-          <ul className="space-y-1.5 text-xs">
+          <ul className="space-y-1 text-xs">
             {categories.map((item) => (
               <li key={item.name}>
                 <Link 
@@ -57,10 +57,10 @@ export default function MegaMenu({ activeTab, onClose }) {
 
         {/* Column 2: Collections */}
         <div>
-          <h4 className="text-[11px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-3">
+          <h4 className="text-[10px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-1.5 mb-2.5">
             Curated Collections
           </h4>
-          <ul className="space-y-1.5 text-xs">
+          <ul className="space-y-1 text-xs">
             {collections.map((item) => (
               <li key={item.name}>
                 <Link 
@@ -77,10 +77,10 @@ export default function MegaMenu({ activeTab, onClose }) {
 
         {/* Column 3: Occasions */}
         <div>
-          <h4 className="text-[11px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-2 mb-3">
+          <h4 className="text-[10px] uppercase tracking-[0.2em] text-luxury-charcoal font-semibold border-b border-luxury-charcoal/10 pb-1.5 mb-2.5">
             Occasion Edit
           </h4>
-          <ul className="space-y-1.5 text-xs">
+          <ul className="space-y-1 text-xs">
             {occasions.map((item) => (
               <li key={item.name}>
                 <Link 
@@ -100,18 +100,18 @@ export default function MegaMenu({ activeTab, onClose }) {
           <Link 
             to="/shop?collection=new-arrivals" 
             onClick={onClose}
-            className="group relative block overflow-hidden rounded bg-luxury-beige h-32 border border-luxury-charcoal/5"
+            className="group relative block overflow-hidden rounded bg-luxury-beige h-24 border border-luxury-charcoal/5"
           >
             <img 
               src="/images/catalog/hos-prod-01/788B2B4B-BE28-40D4-A072-E6E6E20E0A67.png" 
               alt="New Season HOS" 
               className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-black/25 flex flex-col items-center justify-center p-3 text-center">
-              <span className="text-[9px] uppercase tracking-[0.25em] text-white/90 font-medium mb-1">
+            <div className="absolute inset-0 bg-black/25 flex flex-col items-center justify-center p-2 text-center">
+              <span className="text-[8px] uppercase tracking-[0.25em] text-white/90 font-medium mb-0.5">
                 New Season 2026
               </span>
-              <span className="text-xs uppercase tracking-widest text-white font-semibold border-b border-white pb-0.5">
+              <span className="text-[11px] uppercase tracking-widest text-white font-semibold border-b border-white pb-0.5">
                 Explore Edit &rarr;
               </span>
             </div>

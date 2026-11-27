@@ -9,8 +9,8 @@ export default function BrandStory() {
   const [activeTab, setActiveTab] = useState('heritage'); // 'heritage', 'sizing', 'returns'
 
   return (
-    <section className="py-24 bg-atelier-rose px-4 md:px-8 font-sans border-t border-luxury-charcoal/5">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+    <section className="py-12 md:py-14 bg-atelier-rose px-4 md:px-8 font-sans border-t border-luxury-charcoal/5">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
 
         {/* Left Side: Editorial Image */}
         <div className="aspect-[4/5] overflow-hidden bg-luxury-beige rounded-sm shadow-xs relative">
